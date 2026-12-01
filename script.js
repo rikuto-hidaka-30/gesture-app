@@ -121,25 +121,29 @@ function detectGesture() {
 
     // }
 
-    if (gesture=="Closed_Fist") {
-        result.textContent = "✊グー";
-    } else if (gesture=="Victory") {
-        result.textContent = "✌チョキ";
-    } else if (gesture=="Open_Palm") {
-        result.textContent = "✋パー";
-    } else if (gesture=="Thumb_Up") {
-        result.textContent = "👍いいね";
-    } else if (gesture=="Thumb_Down") {
-        result.textContent = "👎よくない";
-    } else if (gesture=="Pointing_Up") {
-        result.textContent = "☝️人差し指";
-    } else if (gesture=="ILoveYou") {
-        result.textContent = "🤟ILOVEYOU";
-    } else if (gesture=="None") {
-        result.textContent = "該当なし";
-    }
+    if (hand) {
+        const gesture = hand.categoryName;
 
-    score.textContent = Math.round(hand.score * 100) + "%";
+        if (gesture=="Closed_Fist") {
+            result.textContent = "✊グー";
+        } else if (gesture=="Victory") {
+            result.textContent = "✌チョキ";
+        } else if (gesture=="Open_Palm") {
+            result.textContent = "✋パー";
+        } else if (gesture=="Thumb_Up") {
+            result.textContent = "👍いいね";
+        } else if (gesture=="Thumb_Down") {
+            result.textContent = "👎よくない";
+        } else if (gesture=="Pointing_Up") {
+            result.textContent = "☝️人差し指";
+        } else if (gesture=="ILoveYou") {
+            result.textContent = "🤟ILOVEYOU";
+        } else if (gesture=="None") {
+            result.textContent = "該当なし";
+        }
+
+        score.textContent = Math.round(hand.score * 100) + "%";
+    }
 
   }
 
