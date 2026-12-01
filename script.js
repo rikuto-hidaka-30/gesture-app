@@ -140,9 +140,12 @@ function detectGesture() {
             result.textContent = "🤟ILOVEYOU";
         } else if (gesture=="None") {
             result.textContent = "該当なし";
+        } else {
+            result.textContent = "未認識";
         }
 
-        score.textContent = Math.round(hand.score * 100) + "%";
+        score.textContent = 
+            Math.round(hand.score * 100) + "%";
     }
 
   }
