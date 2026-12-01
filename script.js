@@ -104,22 +104,42 @@ function detectGesture() {
 
     const hand = prediction.gestures[0]?.[0];
 
-    if (hand) {
+    // if (hand) {
 
-      const gesture = hand.categoryName;
+    //   const gesture = hand.categoryName;
 
-      // 認識結果を表示
-      result.textContent = gesture;
+    //   // 認識結果を表示
+    //   result.textContent = gesture;
 
-      score.textContent =
-        Math.round(hand.score * 100) + "%";
+    //   score.textContent =
+    //     Math.round(hand.score * 100) + "%";
 
-    } else {
+    // } else {
 
-      result.textContent = "未認識";
-      score.textContent = "";
+    //   result.textContent = "未認識";
+    //   score.textContent = "";
 
+    // }
+
+    if (gesture=="Closed_Fist") {
+        result.textContent = "✊グー";
+    } else if (gesture=="Victory") {
+        result.textContent = "✌チョキ";
+    } else if (gesture=="Open_Palm") {
+        result.textContent = "✋パー";
+    } else if (gesture=="Thumb_Up") {
+        result.textContent = "👍いいね";
+    } else if (gesture=="Thumb_Down") {
+        result.textContent = "👎よくない";
+    } else if (gesture=="Pointing_Up") {
+        result.textContent = "☝️人差し指";
+    } else if (gesture=="ILoveYou") {
+        result.textContent = "🤟ILOVEYOU";
+    } else if (gesture=="None") {
+        result.textContent = "該当なし";
     }
+
+    score.textContent = Math.round(hand.score * 100) + "%";
 
   }
 
